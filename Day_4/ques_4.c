@@ -1,0 +1,42 @@
+// Write a program to print the armstrong number in range//
+
+#include <stdio.h>
+#include <math.h>
+int main()
+{
+    int start, end, i, temp, remainder, digits;
+    double sum;
+    printf("Enter the starting number of the range: ");
+    scanf("%d", &start);
+    printf("Enter the ending number of the range: ");
+    scanf("%d", &end);
+    printf("Armstrong numbers between %d and %d are:\n", start, end);
+    for (i = start; i <= end; i++)
+    {
+        if (i < 0)
+        {
+            continue;
+        }
+        temp = i;
+        digits = 0;
+        sum = 0.0;
+        while (temp != 0)
+        {
+            digits++;
+            temp =temp / 10;
+        }
+        temp = i;
+        while (temp != 0)
+        {
+            remainder = temp % 10;
+            sum = sum + round(pow(remainder, digits));
+            temp = temp / 10;
+        }
+        if ((int)sum == i)
+        {
+            printf("%d ", i);
+        }
+    }
+    printf("\n");
+    return 0;
+}
